@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+build/
+dist/
+coverage/
+
+# Environment & secrets (NEVER commit secrets to GitHub)
+.env
+.env.*
+!.env.example
+firebase-applet-config.json
+service-account*.json
+*.pem
+*.key
+
+# Backups & logs
+backups/
+*.log
+npm-debug.log*
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
