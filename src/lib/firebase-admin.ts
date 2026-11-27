@@ -4,8 +4,11 @@ import fs from 'fs';
 import path from 'path';
 
 function resolveFirebaseProjectId(): string | undefined {
-  if (process.env.FIREBASE_PROJECT_ID?.trim()) {
-    return process.env.FIREBASE_PROJECT_ID.trim();
+  const envProjectId =
+    process.env.FIREBASE_PROJECT_ID?.trim() ||
+    process.env.VITE_FIREBASE_PROJECT_ID?.trim();
+  if (envProjectId) {
+    return envProjectId;
   }
   try {
     const configPath = path.resolve(process.cwd(), 'firebase-applet-config.json');

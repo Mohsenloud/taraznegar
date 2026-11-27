@@ -64,7 +64,7 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({
   onDeleteFiltered,
   onConfirmClearAll,
 }) => {
-  const { user, signInWithGoogle } = useAuth();
+  const { user, signInWithGoogle, isFirebaseEnabled } = useAuth();
   const [dataMenuOpen, setDataMenuOpen] = useState(false);
   const dataMenuRef = useRef<HTMLDivElement>(null);
 
@@ -132,14 +132,16 @@ export const NavigationHeader: React.FC<NavigationHeaderProps> = ({
             </span>
           </div>
 
-          <button
-            type="button"
-            onClick={signInWithGoogle}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            <LogIn className="w-4 h-4" />
-            <span>ورود با حساب گوگل</span>
-          </button>
+          {isFirebaseEnabled && (
+            <button
+              type="button"
+              onClick={signInWithGoogle}
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <LogIn className="w-4 h-4" />
+              <span>ورود با حساب گوگل</span>
+            </button>
+          )}
         </div>
       </header>
     );

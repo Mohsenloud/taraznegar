@@ -132,3 +132,26 @@ bash /var/www/taraznegar/deploy/backup-db.sh
 ```
 
 بکاپ‌ها با فرمت `.sql.gz` در `/var/www/taraznegar/backups/` ذخیره شده و فایل‌های قدیمی‌تر از ۱۴ روز به‌طور خودکار پاک می‌شوند.
+
+---
+
+## گام ۶ (اختیاری): فعال‌سازی ورود با حساب گوگل روی VPS
+
+به‌صورت پیش‌فرض، سامانه روی VPS با **نام کاربری و رمز عبور** (تعریف‌شده در `.env` و بخش مدیریت کاربران) کار می‌کند. اگر می‌خواهید دکمه **ورود با حساب گوگل** نیز روی سرور شخصی شما فعال شود، این ۳ کار را انجام دهید:
+
+1. در فایل `/var/www/taraznegar/.env` مقادیر پروژه Firebase خود را وارد کنید:
+   ```env
+   PRIMARY_ADMIN_EMAIL=your-admin@gmail.com
+   FIREBASE_PROJECT_ID=your-firebase-project-id
+   VITE_FIREBASE_API_KEY=your-firebase-web-api-key
+   VITE_FIREBASE_AUTH_DOMAIN=your-firebase-project-id.firebaseapp.com
+   VITE_FIREBASE_PROJECT_ID=your-firebase-project-id
+   VITE_FIREBASE_APP_ID=your-firebase-web-app-id
+   ```
+2. در پنل **Firebase Console → Authentication → Settings → Authorized domains** دامنه VPS خود (مثلاً `taraz.example.com`) را اضافه کنید.
+3. کانتینر را دوباره بیلد و اجرا کنید (چون متغیرهای `VITE_*` هنگام بیلد فرانت‌اند تزریق می‌شوند):
+   ```bash
+   cd /var/www/taraznegar
+   bash deploy/setup-vps.sh
+   ```
+
